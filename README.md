@@ -1,58 +1,212 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 🏨 MoteLa
 
-## About Laravel
+**Fondasi aplikasi pemesanan hotel berbasis Laravel, lengkap dengan autentikasi email dan Google.**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+![Status](https://img.shields.io/badge/status-dalam%20pengembangan-orange?style=flat-square)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+[Fitur](#-fitur) •
+[Instalasi](#-instalasi) •
+[Konfigurasi](#%EF%B8%8F-konfigurasi) •
+[Rute](#%EF%B8%8F-daftar-rute) •
+[Rencana](#%EF%B8%8F-rencana-pengembangan)
 
-## Learning Laravel
+</div>
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+<!-- Tambahkan screenshot di sini, contoh:
+![Halaman login](docs/login.png)
+![Halaman daftar](docs/register.png)
+-->
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 📖 Tentang Proyek
 
-## Agentic Development
+**MoteLa** adalah aplikasi web pemesanan hotel yang sedang dibangun. Tahap saat ini berfokus pada **sistem akun yang aman**: pendaftaran, verifikasi email, login, dan login dengan Google. Struktur data saldo pengguna sudah disiapkan untuk fitur transaksi berikutnya.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## ✨ Fitur
 
-```bash
-composer require laravel/boost --dev
+| Fitur | Keterangan |
+| --- | --- |
+| 📝 **Registrasi** | Nama, email, kata sandi dengan konfirmasi, serta persetujuan syarat dan ketentuan |
+| 📧 **Verifikasi email** | Dashboard hanya bisa diakses setelah email terverifikasi, tautan dapat dikirim ulang |
+| 🔐 **Login** | Dilengkapi opsi *Ingat saya* dan regenerasi sesi |
+| 🌐 **Login Google** | Via Laravel Socialite, otomatis tertaut ke akun dengan email yang sama |
+| 🛡️ **Pembatasan percobaan** | 5 kali gagal login dari satu IP akan dijeda hingga 60 detik |
+| 📱 **Tampilan responsif** | Halaman login dan daftar menyesuaikan ponsel maupun desktop |
+| 💰 **Data saldo** | Tabel dan relasi saldo pengguna (belum ada tampilannya) |
 
-php artisan boost:install
+## 🔄 Alur Autentikasi
+
+```mermaid
+flowchart LR
+    A([Pengunjung]) --> B[Daftar]
+    A --> C[Login]
+    A --> D[Login Google]
+    B --> E[Verifikasi email]
+    C --> F{Sudah terverifikasi?}
+    D --> F
+    F -- Belum --> E
+    F -- Sudah --> G([Dashboard])
+    E --> G
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 🧰 Teknologi
 
-## Contributing
+- **Backend:** Laravel 13, PHP 8.3+, Laravel Socialite
+- **Frontend:** Blade, Tailwind CSS 4, Vite 8
+- **Database:** SQLite (bawaan `.env.example`) atau MySQL
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Instalasi
 
-## Code of Conduct
+### Prasyarat
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP **8.3** atau lebih baru
+- [Composer](https://getcomposer.org/)
+- Node.js **20.19+** atau **22.12+**
+- SQLite atau MySQL
 
-## Security Vulnerabilities
+### Langkah-langkah
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# 1. Clone repositori
+git clone https://github.com/arjunamash/MoteLa.git
+cd MoteLa
 
-## License
+# 2. Pasang dependensi
+composer install
+npm install
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 3. Siapkan file environment
+cp .env.example .env        # Windows: copy .env.example .env
+php artisan key:generate
+
+# 4. Buat tabel dan data awal (atur database di .env terlebih dahulu)
+php artisan migrate --seed
+
+# 5. Bangun aset dan jalankan
+npm run build
+composer run dev
+```
+
+Buka **http://localhost:8000** di browser. 🎉
+
+> [!NOTE]
+> Jika memakai SQLite dan file database belum ada, Laravel akan menawarkan untuk membuatnya saat migrasi. Jawab **yes**.
+
+## ⚙️ Konfigurasi
+
+### Database (MySQL)
+
+Buat database kosong, lalu ubah `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=motela
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### Login Google
+
+1. Buka [Google Cloud Console](https://console.cloud.google.com/apis/credentials).
+2. Buat **OAuth client ID** bertipe *Web application*.
+3. Tambahkan *Authorized redirect URI*: `http://localhost:8000/auth/google/callback`
+4. Tambahkan baris berikut ke `.env`:
+
+```env
+GOOGLE_CLIENT_ID=isi-client-id-anda
+GOOGLE_CLIENT_SECRET=isi-client-secret-anda
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
+```
+
+### Email Verifikasi
+
+Secara bawaan `MAIL_MAILER=log`, sehingga tautan verifikasi tidak dikirim, melainkan ditulis ke `storage/logs/laravel.log`. Untuk mengirim email sungguhan lewat Gmail:
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=emailanda@gmail.com
+MAIL_PASSWORD=app-password-anda
+MAIL_FROM_ADDRESS="emailanda@gmail.com"
+```
+
+> [!IMPORTANT]
+> Simpan semua kredensial **hanya di file `.env`**. File tersebut tidak boleh di-commit.
+
+## 👤 Akun Uji Coba
+
+Dibuat oleh perintah `php artisan migrate --seed`:
+
+| Peran | Email | Kata sandi | Saldo awal |
+| --- | --- | --- | --- |
+| Admin | `admin@gmail.com` | `Admin12345!` | - |
+| User | `user@gmail.com` | `User12345!` | Rp100.000 |
+
+> [!WARNING]
+> Akun ini hanya untuk pengembangan lokal. Jangan dipakai di server produksi.
+
+## 🗺️ Daftar Rute
+
+| Metode | URL | Fungsi | Akses |
+| --- | --- | --- | --- |
+| GET | `/` | Halaman awal | Publik |
+| GET, POST | `/register` | Pendaftaran akun | Tamu |
+| GET, POST | `/login` | Masuk | Tamu |
+| GET | `/auth/google` | Mulai login Google | Tamu |
+| GET | `/auth/google/callback` | Balasan dari Google | Tamu |
+| GET | `/email/verify` | Pemberitahuan verifikasi | Login |
+| GET | `/email/verify/{id}/{hash}` | Proses verifikasi | Login, tautan bertanda tangan |
+| POST | `/email/verification-notification` | Kirim ulang tautan | Login, maks. 6 kali per menit |
+| GET | `/dashboard` | Dashboard | Login dan terverifikasi |
+| POST | `/logout` | Keluar | Login |
+
+## 📂 Struktur Penting
+
+```text
+MoteLa/
+├── app/
+│   ├── Http/Controllers/AuthController.php   # Logika autentikasi
+│   └── Models/                               # User, Saldo
+├── database/
+│   ├── migrations/                           # Struktur tabel
+│   └── seeders/DatabaseSeeder.php            # Akun uji coba
+├── resources/views/
+│   ├── auth/                                 # Login, daftar, verifikasi
+│   └── dashboard.blade.php
+└── routes/web.php                            # Daftar rute
+```
+
+## 🛣️ Rencana Pengembangan
+
+- [x] Registrasi, login, dan logout
+- [x] Verifikasi email
+- [x] Login dengan Google
+- [ ] Lupa kata sandi
+- [ ] Tampilan saldo di dashboard
+- [ ] Hak akses admin dan user
+- [ ] Daftar hotel dan kamar
+- [ ] Pemesanan kamar
+- [ ] Pembayaran QRIS
+
+## 🤝 Kontribusi
+
+Saran dan perbaikan sangat diterima. *Fork* repositori ini, buat *branch* baru, lalu kirim *Pull Request*.
+
+---
+
+<div align="center">
+
+Dibuat oleh [**arjunamash**](https://github.com/arjunamash)
+
+</div>
