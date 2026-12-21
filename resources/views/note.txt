@@ -1,0 +1,9 @@
+    <p>
+        Saldo: {{number_format(auth()->user()->saldo->jumlah ?? 0, 0, ',' , '.')}}
+    </p>
+    rzns eorc bewm peoe
+
+
+    793068064884-0meme6d00ubd14djfe33505gq41g9pfn.apps.googleusercontent.com
+
+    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
